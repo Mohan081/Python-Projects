@@ -80,3 +80,48 @@ This is a Higher or Lower game where the player compares two randomly selected a
 
 ---
 
+## Project - 3: ☕ Coffee Machine Simulator
+
+A simple and interactive virtual coffee machine built with Python.
+
+---
+
+## 📝 Description
+
+This is a console-based coffee machine simulator where users can order **espresso**, **latte**, or **cappuccino**. The program checks ingredient availability, processes coin payments, calculates change or refunds, updates remaining resources, and lets users view a live resource report at any time.
+
+---
+
+## ✨ Features
+
+- Three drink options with preset recipes and prices:
+  - **Espresso** → `$1.50` (`50ml` water, `18g` coffee)
+  - **Latte** → `$2.50` (`200ml` water, `150ml` milk, `24g` coffee)
+  - **Cappuccino** → `$3.00` (`250ml` water, `100ml` milk, `24g` coffee)
+- Automatic ingredient stock check before processing orders
+- Coin payment system supporting **quarters**, **dimes**, **nickels**, and **pennies**
+- Automatic change calculation and full refunds for insufficient payments
+- Live resource and earnings tracking via the `report` command
+- Clean exit option using `no` and validation for invalid inputs
+
+---
+
+## 🧠 Algorithm
+
+1. Initialize the drink `MENU` (ingredients and cost) and starting machine `resources` (`water: 300`, `milk: 200`, `coffee: 100`, `money: 0`).
+2. Run a continuous loop asking the user what they would like (`espresso`, `latte`, `cappuccino`, `report`, or `no`):
+   - **If `no`** → Exit the loop and display a thank-you message.
+   - **If `report`** → Print all current resource levels and total money collected.
+   - **If a valid drink is selected**:
+     - Check whether `resources` has enough of each required ingredient:
+       - ❌ If any ingredient is insufficient → Notify the user which ingredient is missing and restart the loop.
+       - ✅ If sufficient → Prompt the user to insert quarters (`$0.25`), dimes (`$0.10`), nickels (`$0.05`), and pennies (`$0.01`), and compute the rounded total.
+     - Compare the total inserted money with the drink's cost:
+       - 💸 If `total < cost` → Notify the user and issue a full refund.
+       - ☕ If `total >= cost` → Return any change, add the drink cost to `resources["money"]`, deduct the used ingredients, and serve the drink.
+   - **Otherwise** → Display `"Invalid option, choose again!"`.
+
+---
+
+
+
