@@ -38,7 +38,45 @@ This is a number guessing game where the player has to guess a randomly selected
 
 ---
 
-## 🚀 How to Run
 
-```bash
-python number_guessing_game.py
+
+## Project - 2:  📈 Higher or Lower Game
+
+
+A simple and fun follower-count guessing game built with Python.
+
+---
+
+## 📝 Description
+
+This is a Higher or Lower game where the player compares two randomly selected accounts and guesses which one has **more followers**. Each correct guess increases the player's score and carries the second account forward into the next round until a wrong guess ends the game.
+
+---
+
+## ✨ Features
+
+- Random account selection from a dataset (`resource.data`)
+- Displays each account's **name**, **description**, and **country**
+- ASCII art branding (`logo` and `vs`) loaded from `resource.py`
+- Case-insensitive input handling (`A` or `B`)
+- Live score tracking and automatic screen clearing between rounds
+- Tie handling → Ties default to **A** as the higher choice
+
+---
+
+## 🧠 Algorithm
+
+1. Select a random account as **Option A** and initialize the player's `score` to `0`.
+2. Loop while the player's guess matches the higher account:
+   - Display the game logo, current score, and details for **Option A**.
+   - Display the `VS` graphic, pick a random account for **Option B**, and show its details.
+   - Convert both follower counts to integers and determine the higher account:
+     - If `followers_a >= followers_b` → Correct answer is **A**
+     - Otherwise → Correct answer is **B**
+   - Ask the player to guess (`A` or `B`).
+   - Check the player's answer:
+     - ✅ If correct → Increase `score` by `1`, move **Option B** to **Option A**, and clear the terminal screen
+     - ❌ If wrong → Display `"You Lost."` along with the **Final Score** and end the game
+
+---
+
